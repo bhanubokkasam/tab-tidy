@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Tab Tidy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <h1>Tab Tidy <span id="count" class="muted"></span></h1>
+    <a id="coffee" href="#" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  </header>
+  <div class="note">Free, no ads, no tracking. Everything stays on your device.</div>
+
+  <input id="search" type="search" placeholder="Search open tabs…" autocomplete="off" autofocus>
+
+  <div class="actions">
+    <button id="group" class="primary">Group by site</button>
+    <button id="ungroup">Ungroup all</button>
+    <button id="dedupe">Close duplicates</button>
+  </div>
+  <div class="statusbar">
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <button id="undo" hidden>↶ Undo</button>
+  </div>
+
+  <ul id="tabs" class="list"></ul>
+
+  <section>
+    <h2>Stale tabs</h2>
+    <div class="row">
+      <select id="stale-days" aria-label="Days since last viewed">
+        <option value="3">3+ days</option>
+        <option value="7" selected>7+ days</option>
+        <option value="14">14+ days</option>
+        <option value="30">30+ days</option>
+      </select>
+      <button id="stale-go">Save &amp; close stale tabs</button>
+    </div>
+    <div id="stale-info" class="muted small"></div>
+  </section>
+
+  <section>
+    <h2>Auto-group rules</h2>
+    <div class="row">
+      <input id="rule-domain" type="text" placeholder="site, e.g. github.com">
+      <input id="rule-group" type="text" placeholder="group name">
+      <button id="rule-add">Add</button>
+    </div>
+    <ul id="rules" class="list"></ul>
+    <div class="muted small">New tabs on these sites go to the named group automatically.</div>
+    <button id="rules-apply" class="linkish">Apply rules to open tabs</button>
+  </section>
+
+  <section>
+    <h2>Sessions</h2>
+    <div class="row">
+      <input id="session-name" type="text" placeholder="Session name (optional)">
+      <button id="save">Save</button>
+    </div>
+    <ul id="sessions" class="list"></ul>
+  </section>
+
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
